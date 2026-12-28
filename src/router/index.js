@@ -45,12 +45,18 @@ const routes = [
 
 const router = createRouter({
   history: createWebHistory(),
+  scrollBehavior(to, from, savedPosition) {
+    if (to.path !== from.path) return savedPosition || { top: 0 }
+  },
   routes,
 })
 
 // 路由守卫
-router.beforeEach((to, from, next) => {
+router.beforeEach(async (to, from, next) => {
   const authStore = useAuthStore()
+  if (authStore.isLoggedIn && !authStore.userInfo) {
+    await authStore.initializeAuth()
+  }
 
   // 需要认证但未登录 -> 跳转登录
   if (to.meta.requiresAuth && !authStore.isLoggedIn) {

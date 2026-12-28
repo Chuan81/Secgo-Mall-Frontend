@@ -1,252 +1,145 @@
 <template>
-  <el-container class="app-layout">
-    <!-- 侧边栏 -->
-    <el-aside :width="isCollapse ? '64px' : '220px'" class="app-aside">
-      <div class="aside-header" @click="router.push('/')">
-        <div class="aside-logo">
-          <Lightning v-if="isCollapse" style="font-size:22px" />
-          <template v-else>
-            <Lightning style="font-size:22px" />
-            <span class="aside-brand">Secgo-Mall</span>
-          </template>
-        </div>
-      </div>
-
-      <el-scrollbar>
-        <el-menu
-          :default-active="activeMenu"
-          :collapse="isCollapse"
-          router
-          class="aside-menu"
-          background-color="#1d2a3a"
-          text-color="rgba(255,255,255,0.7)"
-          active-text-color="#409eff"
+  <header class="site-header">
+    <div class="bar">
+      <RouterLink to="/" class="brand">
+        <img src="/favicon.svg" width="36" height="36" alt="" />Secgo-Mall
+      </RouterLink>
+      <nav aria-label="商城导航">
+        <RouterLink
+          v-for="item in links" :key="item.to" :to="item.to"
+          :class="{ active: !route.meta.admin && item.routes.includes(route.name) }"
         >
-          <el-menu-item index="/">
-            <el-icon><HomeFilled /></el-icon>
-            <template #title>首页</template>
-          </el-menu-item>
-
-          <el-sub-menu index="shop">
-            <template #title>
-              <el-icon><Goods /></el-icon>
-              <span>商城管理</span>
-            </template>
-            <el-menu-item index="/products">商品列表</el-menu-item>
-            <el-menu-item index="/seckill/active">秒杀活动</el-menu-item>
-            <el-menu-item index="/orders">我的订单</el-menu-item>
-          </el-sub-menu>
-
-          <!-- 管理员菜单 -->
-          <template v-if="authStore.isAdmin">
-            <el-divider class="menu-divider" />
-            <el-sub-menu index="admin">
-              <template #title>
-                <el-icon><Setting /></el-icon>
-                <span>管理后台</span>
-              </template>
-              <el-menu-item index="/products/create">
-                <el-icon><Plus /></el-icon>
-                <template #title>创建商品</template>
-              </el-menu-item>
-              <el-menu-item index="/seckill/all">
-                <el-icon><DataBoard /></el-icon>
-                <template #title>全部秒杀</template>
-              </el-menu-item>
-              <el-menu-item index="/seckill/create">
-                <el-icon><Timer /></el-icon>
-                <template #title>创建秒杀</template>
-              </el-menu-item>
-              <el-menu-item index="/orders/manage">
-                <el-icon><List /></el-icon>
-                <template #title>订单管理</template>
-              </el-menu-item>
-            </el-sub-menu>
-          </template>
-        </el-menu>
-      </el-scrollbar>
-    </el-aside>
-
-    <!-- 主区域 -->
-    <el-container>
-      <!-- 顶栏 -->
-      <el-header class="app-header">
-        <div class="header-left">
-          <el-icon class="collapse-btn" @click="isCollapse = !isCollapse">
-            <Fold v-if="!isCollapse" />
-            <Expand v-else />
-          </el-icon>
-          <el-breadcrumb separator="/" class="header-breadcrumb">
-            <el-breadcrumb-item :to="{ path: '/' }">首页</el-breadcrumb-item>
-            <el-breadcrumb-item v-if="route.path !== '/'">{{ routeName }}</el-breadcrumb-item>
-          </el-breadcrumb>
-        </div>
-
-        <div class="header-right">
-          <el-dropdown trigger="click">
-            <span class="user-info">
-              <el-avatar :size="32" :style="{ background: authStore.isAdmin ? '#f56c6c' : '#409eff' }">
-                {{ authStore.username?.charAt(0)?.toUpperCase() }}
-              </el-avatar>
-              <span class="user-name">{{ authStore.username }}</span>
-              <el-icon><ArrowDown /></el-icon>
-            </span>
-            <template #dropdown>
-              <el-dropdown-menu>
-                <el-dropdown-item @click="router.push('/profile')">
-                  <el-icon><User /></el-icon>个人信息
-                </el-dropdown-item>
-                <el-dropdown-item @click="router.push('/profile/password')">
-                  <el-icon><Key /></el-icon>修改密码
-                </el-dropdown-item>
-                <el-dropdown-item divided @click="handleLogout">
-                  <el-icon><SwitchButton /></el-icon>退出登录
-                </el-dropdown-item>
-              </el-dropdown-menu>
-            </template>
-          </el-dropdown>
-        </div>
-      </el-header>
-
-      <!-- 内容区 -->
-      <el-main class="app-main">
-        <router-view />
-      </el-main>
-    </el-container>
-  </el-container>
+          <el-icon><component :is="item.icon" /></el-icon>{{ item.label }}
+        </RouterLink>
+      </nav>
+      <el-dropdown v-if="authStore.isAdmin" trigger="click" @command="navigate">
+        <button class="menu-trigger" :class="{ active: route.meta.admin }">
+          管理后台 <el-icon><ArrowDown /></el-icon>
+        </button>
+        <template #dropdown>
+          <el-dropdown-menu>
+            <el-dropdown-item v-for="link in adminLinks" :key="link.to" :command="link.to">
+              <el-icon><component :is="link.icon" /></el-icon>{{ link.label }}
+            </el-dropdown-item>
+          </el-dropdown-menu>
+        </template>
+      </el-dropdown>
+      <el-dropdown trigger="click" @command="navigate">
+        <button class="menu-trigger account" aria-label="账户菜单">
+          <span class="avatar">{{ authStore.username.charAt(0).toUpperCase() }}</span>
+          <span class="username">{{ authStore.username }}</span>
+          <el-icon><ArrowDown /></el-icon>
+        </button>
+        <template #dropdown>
+          <el-dropdown-menu>
+            <el-dropdown-item command="/profile"><el-icon><User /></el-icon>个人信息</el-dropdown-item>
+            <el-dropdown-item command="/profile/password"><el-icon><Key /></el-icon>修改密码</el-dropdown-item>
+            <el-dropdown-item divided command="logout"><el-icon><SwitchButton /></el-icon>退出登录</el-dropdown-item>
+          </el-dropdown-menu>
+        </template>
+      </el-dropdown>
+    </div>
+  </header>
+  <main class="app-main">
+    <router-view :key="route.path" />
+  </main>
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ElDropdown, ElDropdownItem, ElDropdownMenu } from 'element-plus'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/useAuthStore'
 import {
-  HomeFilled, Goods, Lightning, List, Plus, DataBoard, Timer,
-  Setting, Fold, Expand, ArrowDown, User, Key, SwitchButton,
+  House, Goods, Lightning, Tickets, Plus, DataBoard, Timer,
+  List, ArrowDown, User, Key, SwitchButton,
 } from '@element-plus/icons-vue'
 
 const route = useRoute()
 const router = useRouter()
 const authStore = useAuthStore()
+const links = [
+  { to: '/', routes: ['Home'], icon: House, label: '首页' },
+  { to: '/products', routes: ['ProductList', 'ProductDetail'], icon: Goods, label: '全部商品' },
+  { to: '/seckill/active', routes: ['SeckillActive', 'SeckillDetail'], icon: Lightning, label: '限时秒杀' },
+  { to: '/orders', routes: ['OrderList', 'OrderDetail'], icon: Tickets, label: '我的订单' },
+]
+const adminLinks = [
+  { to: '/products/create', icon: Plus, label: '创建商品' },
+  { to: '/seckill/all', icon: DataBoard, label: '全部秒杀' },
+  { to: '/seckill/create', icon: Timer, label: '创建秒杀' },
+  { to: '/orders/manage', icon: List, label: '订单管理' },
+]
 
-const isCollapse = ref(false)
-const activeMenu = computed(() => route.path)
-
-const routeName = computed(() => {
-  const map = {
-    '/products': '商品列表',
-    '/products/create': '创建商品',
-    '/seckill/active': '秒杀活动',
-    '/seckill/all': '全部秒杀',
-    '/seckill/create': '创建秒杀',
-    '/orders': '我的订单',
-    '/orders/manage': '订单管理',
-    '/profile': '个人信息',
-    '/profile/password': '修改密码',
+function navigate(command) {
+  if (command === 'logout') {
+    authStore.logout()
+    return router.replace('/login')
   }
-  // 匹配动态路由
-  if (route.path.startsWith('/products/')) {
-    return route.path.endsWith('/edit') ? '编辑商品' : '商品详情'
-  }
-  if (route.path.startsWith('/seckill/')) {
-    return '秒杀详情'
-  }
-  if (route.path.startsWith('/orders/')) {
-    return '订单详情'
-  }
-  return map[route.path] || ''
-})
-
-function handleLogout() {
-  authStore.logout()
-  router.push('/login')
+  router.push(command)
 }
 </script>
 
 <style scoped>
-.app-layout { height: 100vh; }
-
-/* 侧边栏 */
-.app-aside {
-  background: #1d2a3a;
-  transition: width 0.3s;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: white;
+  border-bottom: 1px solid var(--line);
 }
-.aside-header {
-  height: 60px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-  cursor: pointer;
-  border-bottom: 1px solid rgba(255,255,255,0.06);
-  flex-shrink: 0;
+.bar, .brand, nav, nav a, .menu-trigger { display: flex; align-items: center; }
+.bar, .app-main { width: min(1200px, 92%); margin: auto; }
+.bar { height: 74px; gap: clamp(12px, 2vw, 32px); }
+a { color: inherit; text-decoration: none; }
+.brand { gap: 9px; font: 700 22px Arial, sans-serif; letter-spacing: -.8px; white-space: nowrap; }
+nav { align-self: stretch; margin: 0 auto 0 3%; gap: clamp(18px, 3vw, 48px); }
+nav a { height: 100%; gap: 7px; font-size: 15px; color: var(--muted); position: relative; }
+nav .el-icon { font-size: 19px; }
+nav .active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  height: 3px;
+  background: currentColor;
+  border-radius: 3px 3px 0 0;
 }
-.aside-logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: #409eff;
-}
-.aside-brand {
-  font-size: 20px;
+nav a:hover, .menu-trigger:hover, .bar .active { color: var(--el-color-primary); }
+.active { font-weight: 600; }
+.menu-trigger { gap: 6px; color: var(--ink); cursor: pointer; border: 0; background: none; font: inherit; min-height: 44px; }
+.username { max-width: 10ch; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #ecebff;
+  color: var(--el-color-primary);
   font-weight: 700;
-  background: linear-gradient(135deg, #409eff, #8bc4ff);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  font-size: 16px;
 }
-.aside-menu {
-  border-right: none;
-  flex: 1;
+.app-main { padding: 32px 0 56px; }
+@media (max-width: 1024px) {
+  .username, nav .el-icon { display: none; }
+  nav { margin-left: 0; }
 }
-.menu-divider {
-  margin: 8px 16px;
-  border-color: rgba(255,255,255,0.06);
-}
-
-/* 顶栏 */
-.app-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: #fff;
-  border-bottom: 1px solid #e6e6e6;
-  padding: 0 24px;
-  height: 60px !important;
-}
-.header-left {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-.collapse-btn {
-  font-size: 20px;
-  cursor: pointer;
-  color: #606266;
-  transition: color 0.2s;
-}
-.collapse-btn:hover { color: #409eff; }
-.header-breadcrumb :deep(.el-breadcrumb__inner) { font-size: 14px; }
-.header-right { display: flex; align-items: center; gap: 16px; }
-.user-info {
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 8px;
-  border-radius: 8px;
-  transition: background 0.2s;
-}
-.user-info:hover { background: #f5f7fa; }
-.user-name { font-size: 14px; color: #303133; }
-
-/* 内容区 */
-.app-main {
-  background: #f0f2f5;
-  padding: 24px;
-  overflow-y: auto;
+@media (max-width: 800px) {
+  .bar { height: 60px; gap: 12px; }
+  .brand { font-size: 18px; gap: 6px; margin-right: auto; }
+  .brand img { width: 30px; height: 30px; }
+  .account .el-icon { display: none; }
+  nav {
+    position: fixed;
+    inset: auto 0 0;
+    border-top: 1px solid var(--line);
+    background: white;
+    padding-bottom: env(safe-area-inset-bottom);
+    gap: 0;
+  }
+  nav a { flex: 1; font-size: 12px; flex-direction: column; justify-content: center; gap: 4px; height: 62px; }
+  nav .el-icon { display: inline-flex; font-size: 21px; }
+  nav .active::after { display: none; }
+  .app-main { padding: 22px 0 calc(86px + env(safe-area-inset-bottom)); }
 }
 </style>

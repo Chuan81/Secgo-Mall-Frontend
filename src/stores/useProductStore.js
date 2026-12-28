@@ -8,17 +8,22 @@ export const useProductStore = defineStore('product', () => {
   const total = ref(0)
   const currentProduct = ref(null)
   const loading = ref(false)
+  let listRequest = 0
 
   /** 获取商品列表 */
   const fetchProducts = async (params = { page: 1, size: 10 }) => {
+    const id = ++listRequest
     loading.value = true
     try {
       const data = await productAPI.getList(params)
+      if (id !== listRequest) return
       productList.value = toList(data)
       total.value = toTotal(data)
       return data
+    } catch (error) {
+      if (id === listRequest) throw error
     } finally {
-      loading.value = false
+      if (id === listRequest) loading.value = false
     }
   }
 

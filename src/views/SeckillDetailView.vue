@@ -13,7 +13,7 @@
     <ErrorState v-else-if="error" :message="error" @retry="loadData" />
 
     <div v-else-if="seckill" class="seckill-hero">
-      <el-row :gutter="24" justify="center">
+      <el-row justify="center">
         <el-col :xs="24" :md="20" :lg="16">
           <el-card shadow="never" class="hero-card">
             <div class="hero-header">
@@ -24,22 +24,34 @@
               <div class="hero-price-label">秒杀价</div>
               <div class="hero-price">¥{{ formatPrice(seckill.price) }}</div>
             </div>
-            <div class="hero-progress">
+            <div v-if="progress" class="hero-progress">
               <el-progress
-                :percentage="stockPercent"
+                :percentage="progress.percent"
+                aria-label="已抢比例"
                 :stroke-width="10"
                 :color="seckill.stock > 10 ? '#f56c6c' : '#e6a23c'"
-                :format="() => ''"
+                :show-text="false"
               />
               <div class="hero-progress-text">
-                已抢 {{ seckill.initial_stock - seckill.stock }} / {{ seckill.initial_stock }} 件
+                已抢 {{ progress.sold }} 件 / 共 {{ progress.total }} 件
               </div>
             </div>
             <el-divider />
             <el-row :gutter="16" class="hero-meta">
-              <el-col :span="8"><div class="meta-label">剩余库存</div><div class="meta-value" :class="{ warn: seckill.stock <= 10 }">{{ seckill.stock }} 件</div></el-col>
-              <el-col :span="8"><div class="meta-label">开始时间</div><div class="meta-value">{{ formatTime(seckill.start_time) }}</div></el-col>
-              <el-col :span="8"><div class="meta-label">结束时间</div><div class="meta-value">{{ formatTime(seckill.end_time) }}</div></el-col>
+              <el-col :xs="24" :sm="8" class="meta-item">
+                <div class="meta-label">剩余库存</div>
+                <div class="meta-value" :class="{ warn: remaining != null && remaining <= 10 }">
+                  {{ remaining == null ? '—' : remaining + ' 件' }}
+                </div>
+              </el-col>
+              <el-col :xs="24" :sm="8" class="meta-item">
+                <div class="meta-label">开始时间</div>
+                <div class="meta-value">{{ formatDateTime(seckill.start_time) }}</div>
+              </el-col>
+              <el-col :xs="24" :sm="8" class="meta-item">
+                <div class="meta-label">结束时间</div>
+                <div class="meta-value">{{ formatDateTime(seckill.end_time) }}</div>
+              </el-col>
             </el-row>
             <el-divider />
             <div style="text-align:center; padding: 12px 0">
@@ -67,15 +79,19 @@ const seckill = ref(null)
 const loading = ref(false)
 const error = ref('')
 
-const stockPercent = computed(() => {
-  const initial = seckill.value?.initial_stock || seckill.value?.stock || 0
-  if (!initial) return 0
-  return Math.min(100, Math.max(0, (seckill.value.stock / initial) * 100))
-})
-
-function formatTime(t) {
-  return formatDateTime(t)
+function stockCount(value) {
+  if (value == null || String(value).trim() === '') return null
+  const count = Number(value)
+  return Number.isSafeInteger(count) && count >= 0 ? count : null
 }
+
+const remaining = computed(() => stockCount(seckill.value?.stock))
+const progress = computed(() => {
+  const total = stockCount(seckill.value?.initial_stock)
+  if (!total || remaining.value == null || remaining.value > total) return null
+  const sold = total - remaining.value
+  return { sold, total, percent: (sold / total) * 100 }
+})
 
 async function loadData() {
   loading.value = true
@@ -108,14 +124,47 @@ onMounted(loadData)
   font-size: 13px;
   margin-bottom: 12px;
 }
-.hero-title { margin: 0; font-size: 28px; font-weight: 700; color: #303133; }
+.hero-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  color: #303133;
+}
 .hero-price-area { text-align: center; padding: 16px 0; }
 .hero-price-label { font-size: 14px; color: #909399; margin-bottom: 4px; }
 .hero-price { font-size: 52px; font-weight: 800; color: #f56c6c; letter-spacing: -2px; }
 .hero-progress { padding: 0 8px 8px; }
+.hero-card :deep(.el-button) { width: min(100%, 300px); height: 46px; font-weight: 600; font-size: 16px; }
 .hero-progress-text { margin-top: 8px; text-align: center; font-size: 13px; color: #909399; }
 .hero-meta { text-align: center; }
 .meta-label { font-size: 13px; color: #909399; margin-bottom: 6px; }
-.meta-value { font-size: 16px; font-weight: 600; color: #303133; }
+.meta-value {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  color: #303133;
+}
 .meta-value.warn { color: #f56c6c; }
+
+@media (max-width: 767px) {
+  .hero-card { padding: 0; --el-card-padding: 16px; }
+  .hero-header { margin-bottom: 8px; }
+  .hero-title { font-size: 22px; }
+  .hero-price { font-size: clamp(28px, 9vw, 40px); }
+  .hero-progress { padding: 0; }
+  .hero-meta { row-gap: 14px; }
+  .meta-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 12px;
+  }
+  .meta-label { margin-bottom: 0; font-size: 14px; color: #606266; }
+  .meta-value { margin-left: auto; font-size: 15px; text-align: right; }
+}
 </style>

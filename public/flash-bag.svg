@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 400" fill="none">
+  <defs>
+    <linearGradient id="face" x2=".85" y2="1">
+      <stop stop-color="white"/><stop offset=".55" stop-color="#f4f5ff"/><stop offset="1" stop-color="#c1c5ff"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" y1=".3" x2="1" y2=".5">
+      <stop stop-color="#b0b6ff"/><stop offset=".5" stop-color="#8286ea"/><stop offset="1" stop-color="#b8c5ff"/>
+    </linearGradient>
+    <linearGradient id="rope" x2=".9" y2=".1">
+      <stop stop-color="#7763ff"/><stop offset=".3" stop-color="#aca8ff"/><stop offset=".75" stop-color="#e3e6ff"/><stop offset="1" stop-color="#9a99fd"/>
+    </linearGradient>
+    <linearGradient id="gold" x2=".5" y2="1">
+      <stop stop-color="#fff8a6"/><stop offset=".37" stop-color="#ffdf44"/><stop offset="1" stop-color="#ff9b19"/>
+    </linearGradient>
+    <linearGradient id="tag" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#ffb38c"/><stop offset=".48" stop-color="#ff796a"/><stop offset="1" stop-color="#ff5070"/>
+    </linearGradient>
+    <filter id="soft" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="10"/></filter>
+    <filter id="lift" x="-50%" y="-50%" width="200%" height="210%"><feDropShadow dx="2" dy="10" stdDeviation="9" flood-color="#251096" flood-opacity=".32"/></filter>
+    <path id="spark" d="M0-14Q1-1 11 0 1 1 0 14-1 1-11 0-1-1 0-14Z"/>
+    <path id="bolt" d="M266 169q5-5 5 2l-13 43h28q7 0 2 6l-62 61q-5 5-4-3l14-43h-29q-7 0-2-6Z"/>
+    <path id="ticket" d="M0 8Q0 0 8 0H80Q88 0 88 8V23A9 9 0 0 0 88 41V56Q88 64 80 64H8Q0 64 0 56V41A9 9 0 0 0 0 23Z"/>
+  </defs>
+  <ellipse cx="261" cy="360" rx="112" ry="10" fill="#281a98" opacity=".4" filter="url(#soft)"/>
+  <g transform="rotate(-19 260 210)" stroke="#fff">
+    <ellipse cx="260" cy="210" rx="244" ry="74" opacity=".35"/>
+    <ellipse cx="260" cy="210" rx="225" ry="94" stroke-dasharray="2 8" opacity=".45"/>
+  </g>
+  <g fill="#fff">
+    <use href="#spark" transform="translate(94 90) scale(1.22)"/>
+    <use href="#spark" transform="translate(412 279)"/>
+    <use href="#spark" transform="translate(136 339) scale(.65)"/>
+    <circle cx="62" cy="197" r="3"/><circle cx="346" cy="41" r="3"/>
+    <circle cx="461" cy="220" r="2"/><circle cx="170" cy="66" r="2"/>
+  </g>
+  <g filter="url(#lift)" transform="rotate(-11 260 213)">
+    <!-- 折叠袋口、后侧提手和侧面 -->
+    <path d="M221 139V99a48 55 0 1 1 96 0v36" stroke="#8686ec" stroke-width="15"/>
+    <path d="M221 139V99a48 55 0 1 1 96 0v36" stroke="url(#rope)" stroke-width="10"/>
+    <path d="m153 125 45-21 174 11-37 23Z" fill="#c7cdff"/>
+    <path d="m161 126 40-18 163 9-36 18Z" fill="#8688de"/>
+    <path d="m373 116 15 178q1 8-7 11l-52 21-12-182Z" fill="url(#fold)"/>
+    <path d="m355 132-2 148 32 22-17-176Z" fill="#777bdc" opacity=".7"/>
+    <path d="m353 280-22 45 52-21Z" fill="#9e9efa"/>
+    <path d="M151 131q0-7 7-6l173 10q6 0 6 6l-2 176q0 12-12 11l-184-14q-10-1-9-11Z" fill="url(#face)" stroke="white" stroke-opacity=".55" stroke-width="2"/>
+    <path d="M193 154v-46a48 55 0 1 1 96 4v48" stroke="#584ec8" stroke-opacity=".4" stroke-width="19" stroke-linecap="round"/>
+    <path d="M193 151v-46a48 55 0 1 1 96 4v48" stroke="url(#rope)" stroke-width="15" stroke-linecap="round"/>
+    <path d="M189 144v-41q1-54 47-56" stroke="white" stroke-opacity=".65" stroke-width="3" stroke-linecap="round"/>
+    <use href="#bolt" fill="#f58a19" transform="translate(1 6)"/>
+    <use href="#bolt" fill="url(#gold)" stroke="#ffdf60" stroke-width="2"/>
+  </g>
+  <g transform="translate(69 180) rotate(-22 44 32)" filter="url(#lift)">
+    <use href="#ticket" y="5" fill="#ce476c"/>
+    <use href="#ticket" fill="url(#tag)" stroke="#ffb1aa" stroke-width="1.5"/>
+    <g stroke="white" stroke-width="5" stroke-linecap="round">
+      <path d="m33 45 21-26"/><circle cx="32" cy="21" r="5"/><circle cx="55" cy="43" r="5"/>
+    </g>
+  </g>
+  <g transform="translate(393 90) rotate(32)" filter="url(#lift)">
+    <ellipse cx="6" rx="28" ry="37" fill="#f2931a"/>
+    <ellipse rx="28" ry="37" fill="url(#gold)" stroke="#ffed8b" stroke-width="2"/>
+    <ellipse rx="21" ry="29" stroke="#f6ab29" stroke-width="3"/>
+    <path d="m-10-12 10 13 10-13M0 1v14M-9 1H9M-9 8H9" stroke="#fff9c2" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <use href="#spark" x="372" y="193" fill="#ffec6b" transform="rotate(8 372 193)"/>
+  <use href="#spark" x="135" y="115" fill="#ffec6b"/>
+</svg>

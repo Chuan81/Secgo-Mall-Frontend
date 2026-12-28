@@ -1,6 +1,7 @@
 import axios from 'axios'
 import { ElMessage } from 'element-plus'
 import router from '../router'
+import { useAuthStore } from '../stores/useAuthStore'
 
 // 创建 Axios 实例，配置基础 URL 和超时时间
 const request = axios.create({
@@ -38,13 +39,21 @@ request.interceptors.response.use(
       const { status } = error.response
       const message = backendMessage(error.response)
       switch (status) {
-        case 401:
-          // token 过期或未登录，清除登录态并跳转登录页
-          localStorage.removeItem('token')
-          localStorage.removeItem('role')
+        case 401: {
+          const auth = useAuthStore()
+          if (error.config?.url === '/api/user/login') {
+            ElMessage.error(message || '用户名或密码错误')
+            break
+          }
+          // 旧请求迟到的 401 不应清除刚登录的新会话。
+          const token = localStorage.getItem('token')
+          if (token && error.config?.headers?.Authorization !== `Bearer ${token}`) break
+          if (!auth.isLoggedIn) break
+          auth.logout()
           ElMessage.error(message || '登录已过期，请重新登录')
-          router.push('/login')
+          if (router.currentRoute.value.meta.requiresAuth) router.replace('/login')
           break
+        }
         case 403:
           ElMessage.error(message || '权限不足')
           break

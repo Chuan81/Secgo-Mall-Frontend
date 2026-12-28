@@ -5,8 +5,7 @@ import { ROLE } from '../utils/constants'
 
 /**
  * 认证状态管理
- * - login() 后自动调 fetchUserInfo() 获取 role
- * - initializeAuth() 在 App 启动时执行，有 token 则恢复登录态
+ * - 登录时使用登录响应中的用户信息，刷新时由路由守卫恢复
  */
 export const useAuthStore = defineStore('auth', () => {
   const token = ref(localStorage.getItem('token') || '')
@@ -23,14 +22,17 @@ export const useAuthStore = defineStore('auth', () => {
     const data = await userAPI.login(loginData)
     token.value = data.token
     localStorage.setItem('token', data.token)
-    // 登录接口不返回 role，需立即调 /api/user/info
-    await fetchUserInfo()
+    const { uid, username, role } = data
+    userInfo.value = { uid, username, role }
+    localStorage.setItem('role', role || '')
     return data
   }
 
   /** 获取当前用户信息（含 role） */
   async function fetchUserInfo() {
+    const session = token.value
     const info = await userAPI.getInfo()
+    if (token.value !== session) return
     userInfo.value = info
     localStorage.setItem('role', info.role || '')
     return info
@@ -38,12 +40,13 @@ export const useAuthStore = defineStore('auth', () => {
 
   /** 初始化：如果本地有 token 则恢复登录态 */
   async function initializeAuth() {
-    if (!token.value) return
+    const session = token.value
+    if (!session) return
     try {
       await fetchUserInfo()
     } catch {
       // token 无效，清除登录态
-      logout()
+      if (token.value === session) logout()
     }
   }
 

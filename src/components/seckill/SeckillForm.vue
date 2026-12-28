@@ -1,16 +1,16 @@
 <template>
   <el-form ref="formRef" :model="form" :rules="rules" label-width="120px">
     <el-form-item label="秒杀名称" prop="name">
-      <el-input v-model="form.name" placeholder="请输入秒杀活动名称" />
+      <el-input v-model="form.name" maxlength="200" placeholder="请输入秒杀活动名称" />
     </el-form-item>
     <el-form-item label="关联商品ID" prop="product_id">
-      <el-input-number v-model="form.product_id" :min="1" />
+      <el-input-number v-model="form.product_id" :min="1" :precision="0" />
     </el-form-item>
     <el-form-item label="秒杀价格" prop="price">
-      <el-input-number v-model="form.price" :min="0.01" :precision="2" :step="1" />
+      <el-input-number v-model="form.price" :min="0.01" :max="99999999.99" :precision="2" :step="1" />
     </el-form-item>
     <el-form-item label="秒杀库存" prop="stock">
-      <el-input-number v-model="form.stock" :min="1" :step="10" />
+      <el-input-number v-model="form.stock" :min="1" :max="2147483647" :precision="0" :step="10" />
     </el-form-item>
     <el-form-item label="开始时间" prop="start_time">
       <el-date-picker
@@ -37,7 +37,7 @@
 
 <script setup>
 import { ref, reactive } from 'vue'
-import { ElMessage } from 'element-plus'
+import { ElDatePicker, ElMessage } from 'element-plus'
 import { seckillAPI } from '../../api/seckill'
 
 const emit = defineEmits(['success'])
@@ -72,8 +72,8 @@ async function handleSubmit() {
       product_id: form.product_id,
       price: form.price,
       stock: form.stock,
-      start_time: parseInt(form.start_time) / 1000,
-      end_time: parseInt(form.end_time) / 1000,
+      start_time: Math.floor(Number(form.start_time) / 1000),
+      end_time: Math.floor(Number(form.end_time) / 1000),
     })
     ElMessage.success('创建秒杀成功')
     emit('success')

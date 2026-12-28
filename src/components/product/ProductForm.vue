@@ -7,13 +7,13 @@
       <el-input v-model="form.description" type="textarea" :rows="4" placeholder="请输入商品描述" />
     </el-form-item>
     <el-form-item label="价格" prop="price">
-      <el-input-number v-model="form.price" :min="0.01" :precision="2" :step="10" />
+      <el-input-number v-model="form.price" :min="0.01" :max="99999999.99" :precision="2" :step="10" />
     </el-form-item>
     <el-form-item label="库存" prop="stock">
-      <el-input-number v-model="form.stock" :min="0" :step="10" />
+      <el-input-number v-model="form.stock" :min="0" :max="2147483647" :precision="0" :step="10" />
     </el-form-item>
     <el-form-item>
-      <el-button type="primary" :loading="loading" @click="handleSubmit">
+      <el-button type="primary" :loading="loading" :disabled="isEdit && !original" @click="handleSubmit">
         {{ isEdit ? '保存修改' : '创建商品' }}
       </el-button>
       <el-button @click="$router.back()">取消</el-button>
@@ -35,6 +35,7 @@ const emit = defineEmits(['success'])
 const formRef = ref(null)
 const loading = ref(false)
 const isEdit = !!props.productId
+const original = ref(null)
 
 const form = reactive({
   name: '',
@@ -58,6 +59,7 @@ onMounted(async () => {
       form.description = data.description || ''
       form.price = data.price
       form.stock = data.stock
+      original.value = { ...form }
     } catch {
       ElMessage.error('加载商品信息失败')
     }
@@ -65,18 +67,21 @@ onMounted(async () => {
 })
 
 async function handleSubmit() {
+  if (loading.value || (isEdit && !original.value)) return
   const valid = await formRef.value.validate().catch(() => false)
   if (!valid) return
   loading.value = true
   try {
     if (isEdit) {
-      await productAPI.update({
-        product_id: props.productId,
-        name: form.name,
-        description: form.description,
-        price: form.price,
-        stock: form.stock,
-      })
+      // 编辑期间可能已有订单扣减库存，不能把打开表单时的库存写回。
+      const changes = Object.fromEntries(
+        Object.entries(form).filter(([key, value]) => value !== original.value[key])
+      )
+      if (!Object.keys(changes).length) {
+        emit('success')
+        return
+      }
+      await productAPI.update({ product_id: props.productId, ...changes })
       ElMessage.success('修改成功')
     } else {
       await productAPI.create({

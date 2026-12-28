@@ -1,93 +1,113 @@
 <template>
-  <div class="page-container">
-    <div class="page-header">
+  <div class="page-container" :aria-busy="loading">
+    <header class="page-header">
       <div class="page-header-content">
-        <el-button class="back-btn" text @click="$router.back()">
-          <el-icon><ArrowLeft /></el-icon> 返回
+        <el-button class="back-btn" text @click="goBack">
+          <el-icon aria-hidden="true"><ArrowLeft /></el-icon> 返回
         </el-button>
         <h2 class="page-title">商品详情</h2>
       </div>
-    </div>
+    </header>
 
     <LoadingState v-if="loading" />
     <ErrorState v-else-if="error" :message="error" @retry="loadData" />
 
-    <div v-else-if="product" class="detail-wrap">
-      <el-row :gutter="24">
-        <!-- 商品图片 -->
-        <el-col :xs="24" :md="10">
-          <div class="detail-image">
-            <el-icon :size="80" color="#c0c4cc"><Goods /></el-icon>
-          </div>
-        </el-col>
-        <!-- 商品信息 -->
-        <el-col :xs="24" :md="14">
-          <el-card shadow="never" class="info-card">
-            <h2 class="info-title">{{ product.name }}</h2>
-            <div class="info-price">¥{{ formatPrice(product.price) }}</div>
-            <el-divider />
-            <div class="info-row"><span class="label">商品 ID</span><span>{{ product.product_id }}</span></div>
-            <div class="info-row"><span class="label">库存</span><span>{{ product.stock }}</span></div>
-            <div class="info-row"><span class="label">创建时间</span><span>{{ product.created_at }}</span></div>
-            <el-divider />
-            <div class="info-desc">
-              <div class="label">商品描述</div>
-              <p>{{ product.description || '暂无描述' }}</p>
-            </div>
-          </el-card>
-        </el-col>
-      </el-row>
-    </div>
+    <article v-else-if="product" class="detail-wrap">
+      <ProductArtwork :id="product.product_id ?? product.id" class="detail-image" />
+      <div class="info-card">
+        <h3 class="info-title">{{ product.name }}</h3>
+        <div class="info-price"><small>¥</small>{{ formatPrice(product.price) }}</div>
+        <dl class="info-list">
+          <dt>商品 ID</dt>
+          <dd>{{ product.product_id ?? product.id }}</dd>
+          <dt>库存</dt>
+          <dd>{{ product.stock <= 0 ? '暂时缺货' : product.stock }}</dd>
+          <dt>创建时间</dt>
+          <dd>{{ formatDateTime(product.created_at) }}</dd>
+        </dl>
+        <h4>商品描述</h4>
+        <p>{{ product.description || '暂无描述' }}</p>
+      </div>
+    </article>
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
-import { useRoute } from 'vue-router'
-import { Goods, ArrowLeft } from '@element-plus/icons-vue'
-import { formatPrice } from '../utils/format'
+import { ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import ProductArtwork from '../components/product/ProductArtwork.vue'
+import { ArrowLeft } from '@element-plus/icons-vue'
+import { formatDateTime, formatPrice } from '../utils/format'
 import LoadingState from '../components/common/LoadingState.vue'
 import ErrorState from '../components/common/ErrorState.vue'
 import { productAPI } from '../api/product'
 
 const route = useRoute()
+const router = useRouter()
 const product = ref(null)
 const loading = ref(false)
 const error = ref('')
+let requestId = 0
+
+function goBack() {
+  if (router.options.history.state.back) router.back()
+  else router.replace({ name: 'ProductList' })
+}
 
 async function loadData() {
+  const current = ++requestId
   loading.value = true
   error.value = ''
   try {
-    product.value = await productAPI.getDetail(route.params.id)
+    const data = await productAPI.getDetail(route.params.id)
+    if (current !== requestId) return
+    product.value = data
+    if (!data) error.value = '未找到该商品'
   } catch {
-    error.value = '加载商品详情失败'
+    if (current === requestId) error.value = '加载商品详情失败'
   } finally {
-    loading.value = false
+    if (current === requestId) loading.value = false
   }
 }
 
-onMounted(loadData)
+watch(() => route.params.id, id => {
+  if (id && route.name === 'ProductDetail') loadData()
+}, { immediate: true })
 </script>
 
 <style scoped>
-.detail-wrap { max-width: 1000px; margin: 0 auto; }
-.detail-image {
-  height: 360px;
-  background: linear-gradient(135deg, #f5f7fa 0%, #e4e7ed 100%);
+.back-btn { min-height: 44px; }
+.detail-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 22px;
+  overflow-wrap: anywhere;
+}
+.detail-image { height: 100%; max-height: 460px; border-radius: 16px; }
+.info-card {
+  padding: clamp(18px, 3vw, 32px);
+  background: white;
+  border: 1px solid var(--line);
   border-radius: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  font-size: 14px;
 }
-.info-card { border: none; padding: 8px; }
-.info-title { margin: 0 0 12px; font-size: 24px; font-weight: 700; color: #303133; }
-.info-price { font-size: 32px; font-weight: 700; color: #f56c6c; }
-.info-row {
-  display: flex; justify-content: space-between; padding: 10px 0;
-  font-size: 14px; color: #606266;
+.info-title { margin-bottom: 12px; font-size: clamp(20px, 3vw, 26px); }
+.info-price { font-size: 32px; font-weight: 700; color: var(--el-color-primary); }
+.info-price small { font-size: 20px; margin-right: 3px; }
+.info-list {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 16px;
+  margin: 22px 0;
+  padding: 20px 0;
+  border-block: 1px solid var(--line);
 }
-.info-row .label { color: #909399; }
-.info-desc .label { font-size: 14px; color: #909399; margin-bottom: 8px; }
-.info-desc p { margin: 0; font-size: 14px; color: #606266; line-height: 1.6; }
+dt { color: var(--muted); }
+dd { text-align: right; font-variant-numeric: tabular-nums; }
+p { white-space: pre-wrap; margin-top: 8px; color: var(--el-text-color-regular); line-height: 1.75; }
+@media (max-width: 760px) {
+  .detail-wrap { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .detail-image { height: auto; max-height: 210px; }
+  .info-price { font-size: 28px; }
+}
 </style>

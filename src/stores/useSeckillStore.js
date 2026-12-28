@@ -9,7 +9,7 @@ export const useSeckillStore = defineStore('seckill', () => {
   const loading = ref(false)
 
   /** 获取当前可参与的秒杀活动 */
-  async fetchActiveList() {
+  async function fetchActiveList() {
     loading.value = true
     try {
       const data = await seckillAPI.getActiveList()
@@ -21,7 +21,7 @@ export const useSeckillStore = defineStore('seckill', () => {
   }
 
   /** 获取全部秒杀活动（admin） */
-  async fetchAllList() {
+  async function fetchAllList() {
     loading.value = true
     try {
       const data = await seckillAPI.getAllList()
@@ -33,12 +33,12 @@ export const useSeckillStore = defineStore('seckill', () => {
   }
 
   /** 创建秒杀活动（admin） */
-  async createSeckill(data) {
+  async function createSeckill(data) {
     await seckillAPI.create(data)
   }
 
   /** 秒杀抢购 */
-  async purchase(data) {
+  async function purchase(data) {
     return await seckillAPI.purchase(data)
   }
 

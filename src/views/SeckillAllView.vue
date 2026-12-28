@@ -43,6 +43,7 @@
 </template>
 
 <script setup>
+import { ElTable, ElTableColumn } from 'element-plus'
 import { ref, onMounted } from 'vue'
 import { Plus } from '@element-plus/icons-vue'
 import { seckillAPI } from '../api/seckill'

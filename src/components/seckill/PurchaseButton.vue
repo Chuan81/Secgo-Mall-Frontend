@@ -15,6 +15,7 @@ import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { seckillAPI } from '../../api/seckill'
 import { SECKILL_STATUS } from '../../utils/constants'
+import { useSeckillStatus } from '../../utils/useSeckillStatus'
 
 const props = defineProps({
   seckill: { type: Object, required: true },
@@ -26,14 +27,8 @@ const router = useRouter()
 const purchasing = ref(false)
 const rateLimited = ref(false)
 
-const status = computed(() => {
-  const now = Date.now()
-  const start = new Date(props.seckill.start_time).getTime()
-  const end = new Date(props.seckill.end_time).getTime()
-  if (now < start) return SECKILL_STATUS.UPCOMING
-  if (now > end) return SECKILL_STATUS.FINISHED
-  return SECKILL_STATUS.ACTIVE
-})
+const statusOf = useSeckillStatus()
+const status = computed(() => statusOf(props.seckill))
 
 const soldOut = computed(() => (props.seckill.stock ?? 0) <= 0)
 
@@ -66,7 +61,7 @@ async function handlePurchase() {
   purchasing.value = true
   try {
     const result = await seckillAPI.purchase({ seckill_id: props.seckill.seckill_id })
-    ElMessage.success('抢购成功，订单正在处理中')
+    ElMessage.success('抢购请求已受理，订单正在处理中')
     emit('success', result?.order_id)
     if (result?.order_id) {
       router.push(`/orders/${result.order_id}`)
