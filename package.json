@@ -1,10 +1,15 @@
 {
-  "name": "frontend",
+  "name": "secgo-mall-frontend",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
+  "description": "Secgo-Mall 的 Vue 3 秒杀商城前端",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "type": "module",
   "scripts": {
     "test": "node --test",
+    "check": "npm test && npm run build",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview"

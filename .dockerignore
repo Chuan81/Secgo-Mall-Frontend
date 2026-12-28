@@ -8,3 +8,12 @@ npm-debug.log*
 Dockerfile
 .dockerignore
 .vscode
+.idea
+.github
+.npmrc
+*.pem
+*.key
+*.bundle
+coverage
+docs
+*.md

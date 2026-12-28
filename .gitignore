@@ -10,6 +10,15 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+coverage/
+.vite/
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.bundle
 *.local
 
 # Editor directories and files
