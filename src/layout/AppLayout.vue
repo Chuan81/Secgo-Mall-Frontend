@@ -1,7 +1,7 @@
 <template>
   <header class="site-header">
     <div class="bar">
-      <RouterLink to="/" class="brand">
+      <RouterLink to="/" class="brand wordmark">
         <img src="/favicon.svg" width="36" height="36" alt="" />Secgo-Mall
       </RouterLink>
       <nav aria-label="商城导航">
@@ -84,24 +84,24 @@ function navigate(command) {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: white;
+  background: var(--surface);
   border-bottom: 1px solid var(--line);
 }
 .bar, .brand, nav, nav a, .menu-trigger { display: flex; align-items: center; }
 .bar, .app-main { width: min(1200px, 92%); margin: auto; }
 .bar { height: 74px; gap: clamp(12px, 2vw, 32px); }
 a { color: inherit; text-decoration: none; }
-.brand { gap: 9px; font: 700 22px Arial, sans-serif; letter-spacing: -.8px; white-space: nowrap; }
-nav { align-self: stretch; margin: 0 auto 0 3%; gap: clamp(18px, 3vw, 48px); }
+.brand { white-space: nowrap; }
+nav { align-self: stretch; margin: 0 auto; gap: clamp(18px, 3vw, 48px); }
 nav a { height: 100%; gap: 7px; font-size: 15px; color: var(--muted); position: relative; }
-nav .el-icon { font-size: 19px; }
+nav .el-icon { display: none; }
 nav .active::after {
   content: '';
   position: absolute;
   bottom: 0;
   inset-inline: 0;
-  height: 3px;
-  background: currentColor;
+  height: 2px;
+  background: var(--sun);
   border-radius: 3px 3px 0 0;
 }
 nav a:hover, .menu-trigger:hover, .bar .active { color: var(--el-color-primary); }
@@ -114,18 +114,18 @@ nav a:hover, .menu-trigger:hover, .bar .active { color: var(--el-color-primary);
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: #ecebff;
+  background: #ffe0b7;
   color: var(--el-color-primary);
   font-weight: 700;
   font-size: 16px;
 }
 .app-main { padding: 32px 0 56px; }
-@media (max-width: 1024px) {
+@media (max-width: 1100px) {
   .username, nav .el-icon { display: none; }
   nav { margin-left: 0; }
 }
 @media (max-width: 800px) {
-  .bar { height: 60px; gap: 12px; }
+  .bar { height: 60px; gap: clamp(6px, 2.6vw, 12px); }
   .brand { font-size: 18px; gap: 6px; margin-right: auto; }
   .brand img { width: 30px; height: 30px; }
   .account .el-icon { display: none; }
@@ -133,7 +133,7 @@ nav a:hover, .menu-trigger:hover, .bar .active { color: var(--el-color-primary);
     position: fixed;
     inset: auto 0 0;
     border-top: 1px solid var(--line);
-    background: white;
+    background: var(--surface);
     padding-bottom: env(safe-area-inset-bottom);
     gap: 0;
   }
