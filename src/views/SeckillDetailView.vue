@@ -29,7 +29,7 @@
                 :percentage="progress.percent"
                 aria-label="已抢比例"
                 :stroke-width="10"
-                :color="seckill.stock > 10 ? '#f56c6c' : '#e6a23c'"
+                :color="seckill.stock > 10 ? 'var(--el-color-danger)' : 'var(--sun)'"
                 :show-text="false"
               />
               <div class="hero-progress-text">
@@ -111,13 +111,13 @@ onMounted(loadData)
 <style scoped>
 .hero-card {
   border-radius: 20px;
-  border: 2px solid #fef0f0;
+  border: 1px solid var(--line);
   padding: 12px;
 }
 .hero-header { text-align: center; margin-bottom: 20px; }
 .hero-tag {
   display: inline-block;
-  background: linear-gradient(135deg, #f56c6c, #e04040);
+  background: var(--el-color-primary);
   color: #fff;
   padding: 4px 20px;
   border-radius: 20px;
@@ -125,35 +125,37 @@ onMounted(loadData)
   margin-bottom: 12px;
 }
 .hero-title {
+  font-family: var(--display);
   margin: 0;
   font-size: 28px;
   font-weight: 700;
   line-height: 1.4;
   overflow-wrap: anywhere;
-  color: #303133;
+  color: var(--ink);
 }
 .hero-price-area { text-align: center; padding: 16px 0; }
-.hero-price-label { font-size: 14px; color: #909399; margin-bottom: 4px; }
-.hero-price { font-size: 52px; font-weight: 800; color: #f56c6c; letter-spacing: -2px; }
+.hero-price-label { font-size: 14px; color: var(--muted); margin-bottom: 4px; }
+.hero-price { font-size: 52px; font-weight: 800; color: var(--el-color-danger); letter-spacing: -2px; }
 .hero-progress { padding: 0 8px 8px; }
 .hero-card :deep(.el-button) { width: min(100%, 300px); height: 46px; font-weight: 600; font-size: 16px; }
-.hero-progress-text { margin-top: 8px; text-align: center; font-size: 13px; color: #909399; }
+.hero-progress-text { margin-top: 8px; text-align: center; font-size: 13px; color: var(--muted); }
 .hero-meta { text-align: center; }
-.meta-label { font-size: 13px; color: #909399; margin-bottom: 6px; }
+.meta-label { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
 .meta-value {
   font-size: 16px;
   font-weight: 600;
   line-height: 1.5;
   font-variant-numeric: tabular-nums;
   word-break: keep-all;
-  color: #303133;
+  color: var(--ink);
 }
-.meta-value.warn { color: #f56c6c; }
+.meta-value.warn { color: var(--el-color-danger); }
 
 @media (max-width: 767px) {
   .hero-card { padding: 0; --el-card-padding: 16px; }
   .hero-header { margin-bottom: 8px; }
-  .hero-title { font-size: 22px; }
+  .hero-title {
+  font-family: var(--display); font-size: 22px; }
   .hero-price { font-size: clamp(28px, 9vw, 40px); }
   .hero-progress { padding: 0; }
   .hero-meta { row-gap: 14px; }
@@ -164,7 +166,7 @@ onMounted(loadData)
     justify-content: space-between;
     gap: 4px 12px;
   }
-  .meta-label { margin-bottom: 0; font-size: 14px; color: #606266; }
+  .meta-label { margin-bottom: 0; font-size: 14px; color: var(--muted); }
   .meta-value { margin-left: auto; font-size: 15px; text-align: right; }
 }
 </style>

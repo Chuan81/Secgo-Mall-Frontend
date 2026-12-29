@@ -86,12 +86,12 @@ watch(() => route.params.id, id => {
 .detail-image { height: 100%; max-height: 460px; border-radius: 16px; }
 .info-card {
   padding: clamp(18px, 3vw, 32px);
-  background: white;
+  background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 16px;
   font-size: 14px;
 }
-.info-title { margin-bottom: 12px; font-size: clamp(20px, 3vw, 26px); }
+.info-title { font-family: var(--display); margin-bottom: 12px; font-size: clamp(20px, 3vw, 26px); }
 .info-price { font-size: 32px; font-weight: 700; color: var(--el-color-primary); }
 .info-price small { font-size: 20px; margin-right: 3px; }
 .info-list {

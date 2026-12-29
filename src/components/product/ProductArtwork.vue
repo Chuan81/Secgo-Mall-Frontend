@@ -38,9 +38,9 @@ import { computed } from 'vue'
 const props = defineProps({ id: [Number, String] })
 const palettes = [
   ['#fff1e6', '#d67739'],
-  ['#eeedff', '#6054d8'],
-  ['#e3f7f3', '#20968c'],
-  ['#e9f2ff', '#477cd2'],
+  ['#f1e9db', '#ac734c'],
+  ['#e7ead8', '#778952'],
+  ['#ebe7dd', '#787265'],
 ]
 const variant = computed(() => Math.abs(parseInt(props.id, 10) || 0) % palettes.length)
 const palette = computed(() => palettes[variant.value])

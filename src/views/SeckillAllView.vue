@@ -20,7 +20,7 @@
         <el-table-column prop="name" label="名称" min-width="160" />
         <el-table-column prop="price" label="秒杀价" width="120">
           <template #default="{ row }">
-            <span style="color:#f56c6c;font-weight:bold">¥{{ formatPrice(row.price) }}</span>
+            <span style="color:var(--el-color-danger);font-weight:bold">¥{{ formatPrice(row.price) }}</span>
           </template>
         </el-table-column>
         <el-table-column prop="stock" label="实时库存" width="110" />

@@ -54,14 +54,14 @@ const authStore = useAuthStore()
   display: flex;
   flex-direction: column;
   min-width: 0;
-  background: white;
+  background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 16px;
   transition: border-color .2s, box-shadow .2s;
 }
 .product-card:hover, .product-card:focus-within {
-  border-color: #bcb8fa;
-  box-shadow: 0 6px 20px #191b3510;
+  border-color: #aca58a;
+  box-shadow: 0 6px 20px #51451c14;
 }
 .cover { border-radius: 15px 15px 0 0; max-height: 200px; }
 .product-body {
@@ -76,7 +76,7 @@ const authStore = useAuthStore()
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.product-name { font-size: 17px; line-height: 1.5; }
+.product-name { font-family: var(--display); font-size: 19px; line-height: 1.5; }
 .product-desc { margin: 5px 0 16px; font-size: 14px; }
 .product-meta, .actions {
   display: flex;
@@ -90,12 +90,12 @@ const authStore = useAuthStore()
 .price small { font-size: 15px; margin-right: 2px; }
 .stock {
   padding: 4px 9px;
-  background: #edf8f4;
-  color: #176953;
+  background: var(--el-color-primary-light-9);
+  color: var(--el-color-primary);
   font-size: 13px;
   border-radius: 8px;
 }
-.sold { background: #f6f7fb; color: #646981; }
+.sold { background: var(--surface); color: var(--muted); }
 .actions { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 6px; }
 .actions a {
   display: inline-flex;
@@ -111,8 +111,8 @@ const authStore = useAuthStore()
 }
 /* 将详情链接扩展到整张卡片，编辑链接独立置于上层。 */
 .details::after { content: ''; position: absolute; inset: 0; border-radius: 16px; }
-.actions .edit { position: relative; color: #525770; border-radius: 8px; }
-.edit:hover { background: #f6f7fb; }
+.actions .edit { position: relative; color: var(--muted); border-radius: 8px; }
+.edit:hover { background: var(--surface); }
 .details:focus-visible { outline: none; }
 .details:focus-visible::after, .edit:focus-visible { outline: 3px solid var(--el-color-primary); outline-offset: 2px; }
 @media (max-width: 1100px) {

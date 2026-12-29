@@ -79,24 +79,24 @@ onMounted(loadData)
 .deal, .empty {
   border-radius: 16px;
   border: 1px solid var(--line);
-  background: white;
+  background: var(--paper);
   padding: 22px;
 }
 .empty { text-align: center; font-size: 14px; color: var(--muted); }
 .time, .stock, footer { display: flex; align-items: center; gap: 8px; }
 .time, .stock { color: var(--muted); font-size: 13px; }
-.time .el-icon { color: #e34555; font-size: 16px; }
-h3 { margin: 14px 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 18px; }
+.time .el-icon { color: var(--el-color-danger); font-size: 16px; }
+h3 { margin: 14px 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 600 20px var(--display); }
 .stock { gap: 14px; }
-progress { flex: 1; min-width: 0; height: 6px; appearance: none; border: 0; background: #fee7e7; border-radius: 8px; overflow: hidden; }
-progress::-webkit-progress-bar { background: #fee7e7; }
-progress::-webkit-progress-value { background: #ff6d69; border-radius: 8px; }
-progress::-moz-progress-bar { background: #ff6d69; }
+progress { flex: 1; min-width: 0; height: 6px; appearance: none; border: 0; background: #f6e5cc; border-radius: 8px; overflow: hidden; }
+progress::-webkit-progress-bar { background: #f6e5cc; }
+progress::-webkit-progress-value { background: #db763e; border-radius: 8px; }
+progress::-moz-progress-bar { background: #db763e; }
 footer { justify-content: space-between; margin-top: 20px; flex-wrap: wrap; }
-footer strong { color: #df394e; font-size: 26px; }
+footer strong { color: var(--el-color-danger); font-size: 26px; }
 footer small { font-size: 16px; margin-right: 2px; }
 footer .el-button { min-height: 38px; padding: 0 20px; }
-footer .el-button--danger { --el-button-bg-color: #df394e; --el-button-border-color: #df394e; }
+footer .el-button--danger { --el-button-bg-color: var(--el-color-danger); --el-button-border-color: var(--el-color-danger); }
 .pagination-wrap { display: flex; justify-content: center; margin-top: 24px; }
 @media (max-width: 960px) {
   .deals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
