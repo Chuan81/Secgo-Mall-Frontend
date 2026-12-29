@@ -205,13 +205,13 @@ onUnmounted(() => {
 .detail-card { border-radius: 12px; border: none; margin-bottom: 24px; }
 .card-title-wrap { display: flex; justify-content: space-between; align-items: center; }
 .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
-.info-item { padding: 14px 0; border-bottom: 1px solid #f5f5f5; }
-.info-label { font-size: 13px; color: #909399; margin-bottom: 4px; }
+.info-item { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.info-label { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
 .info-value { font-size: 15px; color: var(--ink); overflow-wrap: anywhere; }
 .info-value.mono { font-family: monospace; font-size: 14px; }
-.info-value.amount { font-size: 18px; font-weight: 700; color: #f56c6c; }
+.info-value.amount { font-size: 18px; font-weight: 700; color: var(--el-color-danger); }
 .action-area { display: flex; flex-direction: column; gap: 12px; }
-.status-hint { text-align: center; padding: 20px 0; color: #909399; }
+.status-hint { text-align: center; padding: 20px 0; color: var(--muted); }
 .status-hint p { margin: 8px 0 0; font-size: 14px; }
 .action-area .el-button { margin-left: 0; }
 

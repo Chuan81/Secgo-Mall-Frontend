@@ -142,14 +142,14 @@ onMounted(loadData)
 </script>
 
 <style scoped>
-.search-card { border-radius: 16px; border: 1px solid #e6e8f0; background: white; margin-bottom: 16px; }
+.search-card { border-radius: 16px; border: 1px solid var(--line); background: var(--paper); margin-bottom: 16px; }
 .search-form { display: flex; flex-wrap: wrap; gap: 12px; }
 .search-form .el-form-item { margin: 0; }
 .results { scroll-margin-top: 72px; }
-.summary { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; font-size: 14px; color: #191b35; }
-.table-card { border-radius: 16px; border: 1px solid #e6e8f0; background: white; }
+.summary { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; font-size: 14px; color: var(--ink); }
+.table-card { border-radius: 16px; border: 1px solid var(--line); background: var(--paper); }
 @media (max-width: 768px) {
-  .page-container { background: #f6f7fb; }
+  .page-container { background: var(--surface); }
   .search-card { --el-card-padding: 14px; }
   .search-form .el-form-item { display: flex; width: 100%; }
   .search-form :deep(.el-form-item__label) { height: 44px; line-height: 44px; }

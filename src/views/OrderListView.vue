@@ -97,10 +97,10 @@ onMounted(loadData)
 
 <style scoped>
 .results { scroll-margin-top: 72px; }
-.summary { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; font-size: 14px; color: #191b35; }
-.table-card { border-radius: 16px; border: 1px solid #e6e8f0; background: white; }
+.summary { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; font-size: 14px; color: var(--ink); }
+.table-card { border-radius: 16px; border: 1px solid var(--line); background: var(--paper); }
 @media (max-width: 768px) {
-  .page-container { background: #f6f7fb; }
+  .page-container { background: var(--surface); }
   .table-card.has-orders { border: 0; background: transparent; border-radius: 0; overflow: visible; --el-card-padding: 0px; }
 }
 .pagination-wrap { margin-top: 20px; display: flex; justify-content: center; }

@@ -119,20 +119,20 @@ function statusTag(status) {
 
 <style scoped>
 .mono-text { font-family: monospace; font-size: 13px; overflow-wrap: anywhere; user-select: all; }
-.amount-text { font-weight: 700; color: #f56c6c; }
+.amount-text { font-weight: 700; color: var(--el-color-danger); }
 .order-list { display: grid; gap: 12px; }
 .order {
   min-width: 0;
   padding: 14px;
-  background: white;
-  border: 1px solid #e6e8f0;
+  background: var(--paper);
+  border: 1px solid var(--line);
   border-radius: 16px;
-  color: #191b35;
+  color: var(--ink);
   overflow-wrap: anywhere;
 }
 .order header, .order footer { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .order header { justify-content: space-between; }
-.order .amount-text { color: #5146e5; font-size: 20px; }
+.order .amount-text { color: var(--el-color-primary); font-size: 20px; }
 .order dl {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -144,6 +144,6 @@ function statusTag(status) {
 .order dt { color: #60657b; }
 .order dd { margin: 0; }
 .order .mono-text { font-size: 14px; }
-.order footer { border-top: 1px solid #e6e8f0; padding-top: 12px; }
+.order footer { border-top: 1px solid var(--line); padding-top: 12px; }
 .order footer .el-button { flex: 1 0 60px; height: 44px; margin: 0; padding: 0 8px; }
 </style>
