@@ -59,10 +59,14 @@ src/
 ├── utils/        时间窗、格式化、分页与常量
 └── views/        页面视图
 tests/            模拟 HTTP 响应的回归测试
-public/           站点图标与商城插画
+public/           站点图标与山景照片
 ```
 
 新增 Element Plus 组件时，在使用它的视图中导入组件，并检查 [main.js](src/main.js) 是否已引入对应样式。完整的路由定义见 [router/index.js](src/router/index.js)。
+
+## 视觉素材
+
+登录、注册和首页共用的 [山景照片](public/hills.jpg) 来自 [Unsplash](https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=2000&q=85)，随站点本地加载。商品使用按 ID 区分配色的 SVG 插画。
 
 ## 发布
 
